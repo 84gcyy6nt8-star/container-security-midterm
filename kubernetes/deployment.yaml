@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-devops-web
+  namespace: midterm
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: my-devops-web
+  template:
+    metadata:
+      labels:
+        app: my-devops-web
+    spec:
+      containers:
+        - name: web
+          image: katherine2004/my-devops-web:v1
+          ports:
+            - containerPort: 80
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "250m"
+              memory: "128Mi"
