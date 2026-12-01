@@ -1,4 +1,4 @@
-FROM nginx:alpine
+FROM nginx:1.16
 
 RUN apk upgrade --no-cache
 
