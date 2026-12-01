@@ -7,7 +7,7 @@ pipeline {
 
     environment {
         DOCKER = '/Users/katherinesebastian/.docker/bin/docker'
-        TRIVY = '/opt/homebrew/bin/trivy'
+        trivy image --timeout 20m --exit-code 1 --severity HIGH,CRITICAL --ignore-unfixed "$IMAGE_REPO:$BUILD_NUMBER"
         KUBECTL = '/Users/katherinesebastian/.docker/bin/kubectl'
         IMAGE_REPO = 'katherine2004/my-devops-web'
     }
