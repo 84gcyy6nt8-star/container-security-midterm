@@ -1,7 +1,6 @@
-FROM nginx:1.16
 
-RUN apk upgrade --no-cache
+FROM nginx:1.16
 
 COPY index.html /usr/share/nginx/html/index.html
 
-EXPOSE 80
+EXPOSE 80s
